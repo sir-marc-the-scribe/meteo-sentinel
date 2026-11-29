@@ -1,0 +1,422 @@
+:root {
+    /* Background */
+    --bg-main: #4e2a79;
+    --bg-card: #332a63;
+    --bg-elevated: #302A49;
+
+    /* GTA VI Neon */
+    --pink: #FF5C8A;
+    --coral: #FF9E7A;
+    --cyan: #23D5D5;
+    --purple: #8064FF;
+
+    /* Text */
+    --text-primary: #F8F5FF;
+    --text-secondary: #AAA3C2;
+    --text-muted: #716B89;
+
+    /* Status */
+    --success: #45E6A5;
+    --warning: #FFC66D;
+    --danger: #FF5470;
+
+    /* Effects */
+    --neon-pink: 0 0 15px #FF5C8A66;
+    --neon-cyan: 0 0 15px #23D5D566;
+
+    /* Gradient */
+    --gradient-sunset: linear-gradient(
+        135deg,
+        #FF5C8A,
+        #FF9E7A,
+        #8064FF
+    );
+}
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #4e2a79;
+    color: var(--text-primary);
+    font-family: system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    align-items: center;
+}
+
+/* TOP BAR */
+#top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    width: 95%;
+    max-width: 950px;
+    min-height: 60px;
+    margin: 15px auto;
+    padding: 15px 24px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--bg-card);
+    color: var(--cyan);
+    text-shadow: var(--neon-cyan);
+    box-shadow: var(--neon-pink);
+    border-radius: 15px;
+}
+
+#top-bar a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--purple);
+    transition: color 0.2s ease;
+}
+#top-bar a:hover {
+    color: var(--warning);
+}
+
+#station-params{
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    background-color: #171426CC;
+    border-radius: 15px;
+    padding: 10px;
+    width: 45%;
+}
+
+#connect-status{
+    padding-top: 10px;
+    margin: 10px;
+    color: var(--danger);
+}
+
+.param input{
+    color: var(--text-primary);
+    text-decoration: none;
+    border: none;
+    background-color: var(--bg-elevated);
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.param{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+    color: var(--warning);
+}
+
+.param button{
+    width: 90%;
+    margin: 20px;
+    height: 35px;
+    font-size: 20px;
+    background-color: var(--bg-elevated);
+    border-color: var(--cyan);
+    color: var(--text-primary);
+    border-radius: 10px;
+}
+.param button:hover{
+    background-color: var(--pink);
+    color: var(--text-primary);
+}
+
+#disconnetti{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+#disconnetti button{
+    margin-top: 20px;
+    margin-bottom: 3px;
+    width: 12%;
+    height: 30px;
+    font-size: 16px;
+    background-color: var(--bg-elevated);
+    border-color: var(--danger);
+    color: var(--danger);
+    border-radius: 10px;
+}
+#disconnetti button:hover{
+    background-color: var(--danger);
+    color: var(--text-primary);
+}
+
+
+#center{
+    width: 100%;
+    display: flex;
+    /*flex-direction: column;*/
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+#meteo-station{
+    /* Immagine di sfondo allineata a destra */
+    background-color: var(--bg-card); /* Stesso colore dello sfondo dell'immagine */
+    background-image: url('stazione2.png');
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: cover;
+    /* Dimensioni e stile della box */
+    width: 105%;
+    max-width: 950px;
+    min-height: 330px;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--neon-pink);
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+}
+
+#meteo-station a {
+    color: var(--cyan);
+}
+
+
+
+.status-badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--success);
+    margin-bottom: 16px;
+}
+
+
+
+.weather-card {
+    background-color: var(--bg-card);
+    width: 95%;
+    max-width: 950px;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--neon-cyan);
+}
+
+/* Griglia a 2 colonne su desktop, 1 colonna su mobile */
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.data-item {
+    background-color: var(--bg-elevated);
+    border: 1px solid rgba(35, 213, 213, 0.25);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.data-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--pink);
+}
+
+.card-title {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* Dati grandi affiancati (Temperatura, Umidità, Vento) */
+.main-metrics {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+    margin: auto 0;
+}
+
+.metric {
+    text-align: center;
+}
+
+.label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.value {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.highlight-pink {
+    color: var(--pink);
+    text-shadow: var(--neon-pink);
+}
+
+.highlight-cyan {
+    color: var(--cyan);
+    text-shadow: var(--neon-cyan);
+}
+
+/* Liste compatte a righe (Pressione e Pioggia) */
+.sub-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sub-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: rgba(23, 20, 38, 0.5);
+    border-radius: 8px;
+}
+
+.sub-row .label {
+    margin-bottom: 0;
+}
+
+.value-sm {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--warning);
+}
+
+.label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--cyan);
+}
+
+
+
+.value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+
+footer{
+    color: var(--text-primary);
+    font-size: 18px;
+    margin-top: 30px;
+    width: 100%;
+    height: 70px;
+    background-color: var(--bg-main);
+    border-top: 1px solid var(--pink);
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+#telegram a{
+    text-decoration: none;
+    text-decoration: underline;
+    color: var(--cyan);
+}
+
+
+/* MOBILE (Schermi fino a 600px) */
+@media (max-width: 600px) {
+    /* 1. Barra superiore: titolo sopra, link affiancati sotto */
+    #top-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 25px;
+        padding: 15px;
+    }
+
+    #top-bar h1 {
+        width: 100%;
+        text-align: center;
+        font-size: 1.7rem;
+    }
+
+    #top-bar a {
+        font-size: 18px;
+    }
+
+    /* 2. Box stazione e parametri */
+    #meteo-station {
+        width: 95%;
+        min-height: auto;
+        background-size: 65%;
+        background-image: none;
+        padding: 16px;
+    }
+
+    #station-params {
+        width: 100%;
+    }
+
+    .param button {
+        width: 100%;
+        margin: 10px 0 0 0;
+    }
+
+    /* 3. Pulsante Disconnetti compatto (non più largo 100%) */
+    #disconnetti {
+        align-items: flex-start;
+    }
+
+    #disconnetti button {
+        width: auto;
+        padding: 0 18px;
+        margin-top: 15px;
+    }
+
+    /* 4. Card meteo a 1 colonna */
+    .weather-card {
+        padding: 15px;
+    }
+
+    .weather-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .data-item {
+        padding: 15px;
+    }
+
+    .value {
+        font-size: 1.5rem;
+    }
+
+    .value-sm {
+        font-size: 1rem;
+    }
+
+    /* 5. Footer */
+    footer {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 8px;
+        font-size: 15px;
+        text-align: center;
+    }
+}

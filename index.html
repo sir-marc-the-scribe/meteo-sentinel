@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteo Sentinel</title>
+    <link rel="icon" type="image/png" href="tower.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="top-bar">
+    <h1 id="titolo">Meteo Sentinel</h1>
+    <a href="pagina.html?doc=wiki">Wiki</a>
+    <a href="pagina.html?doc=guida">Guida</a>
+    <a href="pagina.html?doc=project">Project</a>
+  </div>
+
+    <div id="center">
+      <div id="meteo-station">
+        <P>Per trovare i parametri di connessione vedere la guida in alto</P>
+        <p id="connect-status">OFFLINE</p>
+          <details id="station-params" open>
+            <summary>Parametri stazione</summary>
+            <div class="param">
+              <label for="apikey"> API Key: </label>
+              <input type="text" id="apikey" autocomplete="off" placeholder="Inserisci api key">
+            </div>
+
+            <div class="param">
+              <label for="appkey">Application Key: </label>
+              <input type="text" id="appkey" autocomplete="off" placeholder="Inserisci app key">
+            </div>
+
+            <div class="param">
+              <label for="mac">Indirizzo MAC: </label>
+              <input type="text" id="mac" placeholder="Inserisci indirizzo MAC">
+            </div>
+
+            <div class="param">
+              <button onclick="connetti()">Connetti</button>
+            </div>
+
+          </details>
+          <div id="disconnetti">
+              <button onclick="disconnetti()">Disconnetti</button>
+              <p> Disconnettendosi i parametri verranno eliminati</p>
+          </div>
+      </div>
+          <div class="weather-card">
+      <div class="weather-grid">
+
+        <!-- CARD 1: Temperatura e Umidità -->
+        <div class="data-item">
+          <h3 class="card-title">Condizioni Esterne</h3>
+          <div class="main-metrics">
+            <div class="metric">
+              <p class="label">Temperatura</p>
+              <span id="displayTemp" class="value highlight-pink">-- °C</span>
+            </div>
+            <div class="metric">
+              <p class="label">Umidità</p>
+              <span id="displayHum" class="value highlight-cyan">-- %</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Vento -->
+        <div class="data-item">
+          <h3 class="card-title">Vento</h3>
+          <div class="main-metrics">
+            <div class="metric">
+              <p class="label">Velocità</p>
+              <span id="displayWindSpeed" class="value">-- Km/h</span>
+            </div>
+            <div class="metric">
+              <p class="label">Direzione</p>
+              <span id="displayWindDir" class="value">-- °</span>
+            </div>
+            <div class="metric">
+              <p class="label">Raffica</p>
+              <span id="displayWindGust" class="value">-- Km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Pressione -->
+        <div class="data-item">
+          <h3 class="card-title">Pressione Atmosferica</h3>
+          <div class="main-metrics">
+            <div class="metric">
+              <p class="label">Relativa</p>
+              <span id="displayPressureRel" class="value">-- hPa</span>
+            </div>
+            <div class="metric">
+              <p class="label">Assoluta</p>
+              <span id="displayPressureAbs" class="value">-- hPa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Pressione -->
+        <div class="data-item">
+          <h3 class="card-title">Solare e UVI</h3>
+          <div class="main-metrics">
+            <div class="metric">
+              <p class="label">Solare</p>
+              <span id="displaySolar" class="value">-- W/m^2</span>
+            </div>
+            <div class="metric">
+              <p class="label">UVI</p>
+              <span id="displayUVI" class="value">-- UVI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Pioggia -->
+        <div class="data-item">
+          <h3 class="card-title">Precipitazioni</h3>
+          <div class="metric">
+              <p class="label">Tasso di pioggia/ora</p>
+              <span id="displayRainRate" class="value">-- mm</span>
+            </div>
+          <div class="sub-metrics">
+            <div class="sub-row">
+              <span class="label">Evento attuale</span>
+              <span id="displayRainEvent" class="value-sm">-- mm</span>
+            </div>
+            <div class="sub-row">
+              <span class="label">Giornaliera</span>
+              <span id="displayRainDaily" class="value-sm">-- mm</span>
+            </div>
+            <div class="sub-row">
+              <span class="label">Settimanale</span>
+              <span id="displayRainWeekly" class="value-sm">-- mm</span>
+            </div>
+            <div class="sub-row">
+              <span class="label">Mensile</span>
+              <span id="displayRainMonthly" class="value-sm">-- mm</span>
+            </div>
+            <div class="sub-row">
+              <span class="label">Annuale</span>
+              <span id="displayRainYearly" class="value-sm">-- mm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <h3 class="card-title">Batteria</h3>
+          <div class="main-metrics">
+            <div class="metric">
+              <p class="label">Array di sensori</p>
+              <span id="displayBattery" class="value">--</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    </div>
+    </div>
+<footer>
+      <p>Handcrafted by Marco</p>
+      <div id="telegram">
+        Contact me on:
+        <a href="https://t.me/sentinel29?text=Ciao%20Marco%20ti%20scrivo%20da%20Meteo%20Sentinel" target="_blank" rel="noopener noreferrer" class="telegram-link">
+          Telegram
+        </a>
+      </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

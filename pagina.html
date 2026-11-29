@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteo Sentinel - Documentazione</title>
+    <link rel="stylesheet" href="style.css"> <!-- Il tuo CSS esistente -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        .md-page {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-card);
+            border: 2px solid var(--pink);
+            box-shadow: var(--neon-pink);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .md-back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .md-back:hover { color: var(--pink); }
+        #md-body h1, #md-body h2, #md-body h3 {
+            color: var(--cyan);
+            margin: 20px 0 10px;
+        }
+        #md-body p { margin-bottom: 12px; color: var(--text-primary); }
+        #md-body ul, #md-body ol { margin: 0 0 14px 22px; }
+        #md-body a { color: var(--coral); }
+        #md-body code {
+            background-color: var(--bg-elevated);
+            color: var(--coral);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        #md-body pre {
+            background-color: var(--bg-elevated);
+            padding: 14px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main class="md-page">
+        <a href="index.html" class="md-back">← Torna alla stazione meteo</a>
+        <article id="md-body">Caricamento...</article>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const doc = params.get('doc') || 'guida';
+
+        // Consente solo nomi semplici per evitare percorsi non validi
+        const safeDoc = doc.replace(/[^a-zA-Z0-9_-]/g, '');
+
+        fetch(`${safeDoc}.md`)
+            .then((res) => {
+                if (!res.ok) throw new Error('File non trovato');
+                return res.text();
+            })
+            .then((md) => {
+                document.getElementById('md-body').innerHTML = marked.parse(md);
+            })
+            .catch(() => {
+                document.getElementById('md-body').innerHTML = '<p>Pagina non trovata.</p>';
+            });
+    </script>
+</body>
+</html>
