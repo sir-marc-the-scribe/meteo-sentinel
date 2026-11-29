@@ -1,20 +1,27 @@
 let timerAggiornamento = null;
 const pannello = document.getElementById('station-params');
 
+
 function aggiornaDato(elemento, valore, unita, nomeDato) {
-    if (valore === undefined) {
-        throw new Error(`${nomeDato} non disponibile`);
+    if (!elemento) {
+        console.warn(`Elemento HTML non trovato: ${nomeDato}`);
+        return;
     }
-    if(nomeDato === "battery"){
-        if(valore === '0'){
-            elemento.textContent = "Normale";
-        }else{
-            elemento.textContent = "Scarica";
-        }
-    }else{
+
+    // Un sensore può non essere disponibile senza compromettere la connessione
+    if (valore === undefined || valore === null || valore === '') {
+        elemento.textContent = '--';
+        console.warn(`Dato non disponibile: ${nomeDato}`);
+        return;
+    }
+
+    if (nomeDato === "battery") {
+        elemento.textContent = Number(valore) === 0 ? "Normale" : "Scarica";
+    } else {
         elemento.textContent = `${valore} ${unita}`;
     }
 }
+
 
 // 1. Al caricamento della pagina, controlla se i dati sono già nel localStorage
 window.addEventListener('DOMContentLoaded', () => {
@@ -69,11 +76,13 @@ async function avviaConnessione(appKey, apiKey, mac, salvaDati = false) {
         }
 
         // Avvia il timer che chiama SOLO aggiornaDati (snella e silenziosa)
-        if (timerAggiornamento === null) {
-            timerAggiornamento = setInterval(() => {
-                aggiornaDati(appKey, apiKey, mac);
-            }, 60000);
+        if (timerAggiornamento !== null) {
+            clearInterval(timerAggiornamento);
         }
+
+        timerAggiornamento = setInterval(() => {
+            aggiornaDati(appKey, apiKey, mac);
+        }, 60000);
     }
 }
 
@@ -97,10 +106,20 @@ async function aggiornaDati(appKey, apiKey, mac) {
         const response = await fetch(url);
         const json = await response.json();
 
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        if (json.code !== 0) throw new Error(json.msg || 'Errore API');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        if (Number(json.code) !== 0) {
+            throw new Error(json.msg || 'Errore API');
+        }
 
         const d = json.data;
+
+        if (!d) {
+            throw new Error('Risposta Ecowitt senza dati');
+        }
+
         console.log(d);
         aggiornaDato(displayTemp,        d?.outdoor?.temperature?.value, '°C',   'Temperatura');
         aggiornaDato(displayHum,         d?.outdoor?.humidity?.value,    '%',    'Umidità');
