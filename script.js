@@ -1,7 +1,6 @@
 let timerAggiornamento = null;
 const pannello = document.getElementById('station-params');
 
-
 function aggiornaDato(elemento, valore, unita, nomeDato) {
     if (!elemento) {
         console.warn(`Elemento HTML non trovato: ${nomeDato}`);
@@ -22,6 +21,64 @@ function aggiornaDato(elemento, valore, unita, nomeDato) {
     }
 }
 
+async function aggiornaMinMaxDaApi(appKey, apiKey, mac) {
+    const now = new Date();
+    const anno = now.getFullYear();
+    const mese = String(now.getMonth() + 1).padStart(2, '0');
+    const giorno = String(now.getDate()).padStart(2, '0');
+    const ore = String(now.getHours()).padStart(2, '0');
+    const minuti = String(now.getMinutes()).padStart(2, '0');
+    const secondi = String(now.getSeconds()).padStart(2, '0');
+
+    const startDate = `${anno}-${mese}-${giorno} 00:00:00`;
+    const endDate = `${anno}-${mese}-${giorno} ${ore}:${minuti}:${secondi}`;
+
+    const params = new URLSearchParams({
+        application_key: appKey,
+        api_key: apiKey,
+        mac: mac,
+        start_date: startDate,
+        end_date: endDate,
+        call_back: 'outdoor',
+        temp_unitid: '1'
+    });
+
+    const url = 'https://api.ecowitt.net/api/v3/device/history?' + params;
+
+    try {
+        const response = await fetch(url);
+        const json = await response.json();
+
+        if (!response.ok || Number(json.code) !== 0) {
+            throw new Error(json.msg || `Errore storico HTTP ${response.status}`);
+        }
+
+        const serie = json?.data?.outdoor?.temperature?.list;
+        if (!serie || typeof serie !== 'object') {
+            aggiornaDato(displayTempMin, null, '°C', 'Temp. min');
+            aggiornaDato(displayTempMax, null, '°C', 'Temp. max');
+            return;
+        }
+
+        const valori = Object.values(serie)
+            .map(v => Number(v))
+            .filter(v => !Number.isNaN(v));
+
+        if (valori.length === 0) {
+            aggiornaDato(displayTempMin, null, '°C', 'Temp. min');
+            aggiornaDato(displayTempMax, null, '°C', 'Temp. max');
+            return;
+        }
+
+        const minTemp = Math.min(...valori);
+        const maxTemp = Math.max(...valori);
+
+        aggiornaDato(displayTempMin, minTemp, '°C', 'Temp. min');
+        aggiornaDato(displayTempMax, maxTemp, '°C', 'Temp. max');
+    } catch (err) {
+        console.warn('Errore recupero min/max da API history:', err);
+    }
+}
 
 // 1. Al caricamento della pagina, controlla se i dati sono già nel localStorage
 window.addEventListener('DOMContentLoaded', () => {
@@ -125,7 +182,7 @@ async function aggiornaDati(appKey, apiKey, mac) {
         aggiornaDato(displayHum,         d?.outdoor?.humidity?.value,    '%',    'Umidità');
         aggiornaDato(displayWindSpeed,   d?.wind?.wind_speed?.value,      'Km/h', 'Vel. vento');
         aggiornaDato(displayWindDir,     d?.wind?.wind_direction?.value,  '°',    'Dir. vento');
-        aggiornaDato(displayWindGust,    d?.wind?.wind_gust?.value,    'Km/h',    'Raffic. vento');
+        aggiornaDato(displayWindGust,    d?.wind?.wind_gust?.value,       'Km/h', 'Raffic. vento');
         aggiornaDato(displayPressureRel, d?.pressure?.relative?.value,    'hPa',  'Press. rel.');
         aggiornaDato(displayPressureAbs, d?.pressure?.absolute?.value,    'hPa',  'Press. abs.');
         aggiornaDato(displayRainEvent,   d?.rainfall?.event?.value,       'mm',   'Rain event');
@@ -133,10 +190,12 @@ async function aggiornaDati(appKey, apiKey, mac) {
         aggiornaDato(displayRainWeekly,  d?.rainfall?.weekly?.value,      'mm',   'Rain weekly');
         aggiornaDato(displayRainMonthly, d?.rainfall?.monthly?.value,     'mm',   'Rain monthly');
         aggiornaDato(displayRainYearly,  d?.rainfall?.yearly?.value,      'mm',   'Rain yearly');
-        aggiornaDato(displayRainRate,  d?.rainfall?.rain_rate?.value,      'mm',   'Rain rate');
-        aggiornaDato(displaySolar,  d?.solar_and_uvi?.solar?.value,      'W/m^2',   'solar');
-        aggiornaDato(displayUVI,  d?.solar_and_uvi?.uvi?.value,      'UVI',   'UVI');
-        aggiornaDato(displayBattery,  d?.battery?.sensor_array?.value,      '',   'battery');
+        aggiornaDato(displayRainRate,    d?.rainfall?.rain_rate?.value,   'mm',   'Rain rate');
+        aggiornaDato(displaySolar,       d?.solar_and_uvi?.solar?.value,  'W/m^2','solar');
+        aggiornaDato(displayUVI,         d?.solar_and_uvi?.uvi?.value,    'UVI',  'UVI');
+        aggiornaDato(displayBattery,     d?.battery?.sensor_array?.value, '',     'battery');
+
+        await aggiornaMinMaxDaApi(appKey, apiKey, mac);
 
         status.textContent = 'ONLINE';
         status.style.setProperty('color', 'var(--success)');
@@ -185,7 +244,9 @@ function disconnetti() {
         displayRainDaily: '-- mm',
         displayRainWeekly: '-- mm',
         displayRainMonthly: '-- mm',
-        displayRainYearly: '-- mm'
+        displayRainYearly: '-- mm',
+        displayTempMin: '-- °C',
+        displayTempMax: '-- °C'
     };
 
     for (const [id, testoDefault] of Object.entries(valoriDefault)) {
