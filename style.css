@@ -1,30 +1,60 @@
+/* =====================================================================
+   STAZIONE METEO - FOGLIO DI STILE
+   =====================================================================
+   Indice
+   1. Variabili
+   2. Reset e base
+   3. Barra superiore
+   4. Pannello di connessione
+   5. Box stazione
+   6. Card meteo
+   7. Valori e metriche
+   8. Box minima e massima
+   9. Footer
+   10. Mobile e tablet piccoli (fino a 768px)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABILI
+   ===================================================================== */
+
 :root {
-    /* Background */
+    /* Sfondi */
     --bg-main: #4e2a79;
     --bg-card: #332a63;
     --bg-elevated: #302A49;
+    --bg-panel: #171426CC;
+    --bg-row: rgba(74, 65, 119, 0.5);
 
-    /* GTA VI Neon */
+    /* Colori neon GTA VI */
     --pink: #FF5C8A;
     --coral: #FF9E7A;
     --cyan: #23D5D5;
     --purple: #8064FF;
 
-    /* Text */
+    /* Testo */
     --text-primary: #F8F5FF;
     --text-secondary: #AAA3C2;
     --text-muted: #716B89;
 
-    /* Status */
+    /* Stati */
     --success: #45E6A5;
     --warning: #FFC66D;
     --danger: #FF5470;
 
-    /* Effects */
+    /* Bordi */
+    --border-cyan: rgba(35, 213, 213, 0.25);
+    --border-soft: rgba(255, 255, 255, 0.08);
+
+    /* Layout: larghezza massima di barra, box stazione e card meteo */
+    --larghezza-max: 970px;
+
+    /* Effetti */
     --neon-pink: 0 0 15px #FF5C8A66;
     --neon-cyan: 0 0 15px #23D5D566;
 
-    /* Gradient */
+    /* Gradiente */
     --gradient-sunset: linear-gradient(
         135deg,
         #FF5C8A,
@@ -33,7 +63,10 @@
     );
 }
 
-/* RESET */
+
+/* =====================================================================
+   2. RESET E BASE
+   ===================================================================== */
 
 * {
     box-sizing: border-box;
@@ -41,34 +74,52 @@
     padding: 0;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
-    background-color: #4e2a79;
+    background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: system-ui, sans-serif;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 100%;
     align-items: center;
+    width: 100%;
 }
 
-/* TOP BAR */
+/* Contenitore centrale della pagina */
+#center {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* =====================================================================
+   3. BARRA SUPERIORE
+   ===================================================================== */
+
 #top-bar {
     display: flex;
     flex-wrap: wrap;
-    width: 95%;
-    max-width: 950px;
-    min-height: 60px;
-    margin: 15px auto;
-    padding: 15px 24px;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
+    width: 95%;
+    max-width: var(--larghezza-max);
+    min-height: 60px;
+    margin: 15px auto;
+    padding: 15px 24px;
     background: var(--bg-card);
     color: var(--cyan);
     text-shadow: var(--neon-cyan);
     box-shadow: var(--neon-pink);
-    /*border-radius: 15px;*/
 }
 
 #top-bar a {
@@ -78,36 +129,34 @@ body {
     color: var(--purple);
     transition: color 0.2s ease;
 }
+
 #top-bar a:hover {
     color: var(--warning);
 }
 
-#station-params{
+
+/* =====================================================================
+   4. PANNELLO DI CONNESSIONE
+   ===================================================================== */
+
+/* Pannello con i campi delle credenziali */
+#station-params {
     display: flex;
-    gap: 20px;
     flex-direction: column;
-    background-color: #171426CC;
-    /*border-radius: 15px;*/
-    padding: 10px;
+    gap: 20px;
     width: 45%;
+    padding: 10px;
+    background-color: var(--bg-panel);
 }
 
-#connect-status{
-    padding-top: 10px;
+#connect-status {
     margin: 10px;
+    padding-top: 10px;
     color: var(--danger);
 }
 
-.param input{
-    color: var(--text-primary);
-    text-decoration: none;
-    border: none;
-    background-color: var(--bg-elevated);
-    padding: 5px;
-    /*border-radius: 10px;*/
-}
-
-.param{
+/* Singolo campo: etichetta + input */
+.param {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -115,22 +164,31 @@ body {
     color: var(--warning);
 }
 
-.param button{
+.param input {
+    padding: 5px;
+    border: none;
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+/* Pulsante "Connetti" */
+.param button {
     width: 90%;
-    margin: 20px;
     height: 35px;
+    margin: 20px;
     font-size: 20px;
     background-color: var(--bg-elevated);
     border-color: var(--cyan);
     color: var(--text-primary);
-    /*border-radius: 10px;*/
 }
-.param button:hover{
+
+.param button:hover {
     background-color: var(--pink);
     color: var(--text-primary);
 }
 
-#disconnetti{
+/* Zona e pulsante "Disconnetti" */
+#disconnetti {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -138,107 +196,105 @@ body {
     color: var(--text-secondary);
 }
 
-#disconnetti button{
-    margin-top: 20px;
-    margin-bottom: 3px;
+#disconnetti button {
     width: 12%;
     height: 30px;
+    margin-top: 20px;
+    margin-bottom: 3px;
     font-size: 16px;
     background-color: var(--bg-elevated);
     border-color: var(--danger);
     color: var(--danger);
-   /* border-radius: 10px;*/
 }
-#disconnetti button:hover{
+
+#disconnetti button:hover {
     background-color: var(--danger);
     color: var(--text-primary);
 }
 
 
-#center{
-    width: 100%;
-    display: flex;
-    /*flex-direction: column;*/
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-}
-#meteo-station{
-    /* Immagine di sfondo allineata a destra */
-    background-color: var(--bg-card); /* Stesso colore dello sfondo dell'immagine */
+/* =====================================================================
+   5. BOX STAZIONE
+   ===================================================================== */
+
+#meteo-station {
+    width: 95%;
+    max-width: var(--larghezza-max);
+    min-height: 330px;
+    padding: 15px;
+    background-color: var(--bg-card);
     background-image: url('stazione2.png');
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: cover;
-    /* Dimensioni e stile della box */
-    width: 105%;
-    max-width: 950px;
-    min-height: 330px;
-   /* border-radius: 16px;*/
-    padding: 15px;
     box-shadow: var(--neon-pink);
-    box-sizing: border-box;
-    font-family: system-ui, -apple-system, sans-serif;
-    color: var(--text-primary);
 }
 
 #meteo-station a {
     color: var(--cyan);
 }
 
-
-
 .status-badge {
+    margin-bottom: 16px;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--success);
-    margin-bottom: 16px;
 }
 
 
+/* =====================================================================
+   6. CARD METEO
+   ===================================================================== */
 
 .weather-card {
-    background-color: var(--bg-card);
     width: 95%;
-    max-width: 950px;
-    /*border-radius: 16px;*/
+    max-width: var(--larghezza-max);
     padding: 24px;
+    background-color: var(--bg-card);
     box-shadow: var(--neon-cyan);
 }
 
-/* Griglia a 2 colonne su desktop, 1 colonna su mobile */
+#update-time{
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+/* Griglia: più colonne su desktop, 1 colonna su mobile */
 .weather-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
     gap: 20px;
     width: 100%;
 }
 
+/* Singola scheda di dati (Temperatura, Vento, Pressione, ...) */
 .data-item {
-    background-color: var(--bg-elevated);
-    border: 1px solid rgba(35, 213, 213, 0.25);
-    /*border-radius: 15px;*/
-    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    padding: 10px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-cyan);
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.data-item:hover {
-    transform: translateY(-3px);
-    border-color: var(--pink);
+.card-title {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-soft);
 }
 
-.card-title {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding-bottom: 10px;
-    margin-bottom: 15px;
-    letter-spacing: 0.5px;
-}
+
+/* =====================================================================
+   7. VALORI E METRICHE
+   ===================================================================== */
 
 /* Dati grandi affiancati (Temperatura, Umidità, Vento) */
 .main-metrics {
@@ -249,48 +305,49 @@ body {
     margin: auto 0;
 }
 
+.main-metrics p {
+    color: var(--warning);
+}
+
 .metric {
     text-align: center;
+    padding: 10px;
 }
 
 .label {
+    margin-bottom: 6px;
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.8px;
     color: var(--text-secondary);
-    margin-bottom: 6px;
 }
 
+/* ATTENZIONE: questa regola deve restare DOPO .highlight-pink e
+   .highlight-cyan. Se un elemento ha insieme "value" e "highlight-...",
+   vince il colore di .value (come nel CSS originale). Per far vincere
+   l'highlight, sposta .value sopra le due regole precedenti. */
 .value {
-    font-size: 2.1rem;
-    font-weight: 800;
+    font-size: 1.8rem;
+    font-weight: 700;
     color: var(--text-primary);
 }
 
-.highlight-pink {
-    color: var(--pink);
-    text-shadow: var(--neon-pink);
-}
-
-.highlight-cyan {
-    color: var(--cyan);
-    text-shadow: var(--neon-cyan);
-}
-
-/* Liste compatte a righe (Pressione e Pioggia) */
+/* Righe compatte (Pioggia) */
 .sub-metrics {
     display: flex;
-    flex-direction: column;
     gap: 10px;
+    margin-top: 10px;
 }
-
+.sub-metrics-rain{
+    padding: 10px;
+}
 .sub-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 6px 10px;
-    background: rgba(74, 65, 119, 0.5);
-    /*border-radius: 8px;*/
+    background: var(--bg-row);
+    margin: 3px;
 }
 
 .sub-row .label {
@@ -298,52 +355,84 @@ body {
 }
 
 .value-sm {
-    font-size: 1.0rem;
+    font-size: 1rem;
     color: var(--warning);
 }
 
-.label {
-    font-size: 0.8rem;
+
+/* =====================================================================
+   8. BOX MINIMA E MASSIMA
+   ===================================================================== */
+
+/* Parte comune */
+.max-box,
+.min-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    background: var(--bg-row);
+    border-radius: 3px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+}
+
+.max-box {
+    padding: 10px;
+    color: var(--danger);
+}
+
+/* Massima da sola (senza minima accanto): occupa tutta la larghezza */
+.max-box-wide {
+    width: 100%;
+}
+
+.min-box {
+    padding: 5px;
     color: var(--cyan);
 }
 
+.min-box label {
+    color: var(--cyan);
+}
 
-
-
-.value {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--text-primary);
+.time-min-max {
+    color: var(--text-secondary);
 }
 
 
-footer{
-    color: var(--text-primary);
-    font-size: 18px;
-    margin-top: 30px;
-    width: 100%;
-    height: 70px;
-    background-color: var(--bg-main);
-    border-top: 1px solid var(--pink);
+/* =====================================================================
+   9. FOOTER
+   ===================================================================== */
+
+footer {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
+    width: 100%;
+    height: 70px;
+    margin-top: 30px;
+    font-size: 18px;
+    color: var(--text-primary);
+    background-color: var(--bg-main);
+    border-top: 1px solid var(--pink);
 }
-#telegram a{
-    text-decoration: none;
+
+#telegram a {
     text-decoration: underline;
     color: var(--cyan);
 }
 
 
-/* MOBILE (Schermi fino a 600px) */
-@media (max-width: 600px) {
-    /* 1. Barra superiore: titolo sopra, link affiancati sotto */
+/* =====================================================================
+   10. MOBILE E TABLET PICCOLI (fino a 1000px)
+   ===================================================================== */
+
+@media (max-width: 1080px) {
+
+    /* Barra superiore: titolo sopra, link affiancati sotto */
     #top-bar {
-        flex-direction: row;
-        flex-wrap: wrap;
         justify-content: center;
         gap: 10px 25px;
         padding: 15px;
@@ -356,39 +445,46 @@ footer{
     }
 
     #top-bar a {
+        padding: 8px 4px;   /* area di tocco piu' grande */
         font-size: 18px;
     }
 
-    /* 2. Box stazione e parametri */
+    /* Box stazione */
     #meteo-station {
-        width: 95%;
         min-height: auto;
-        background-size: 65%;
-        background-image: none;
         padding: 16px;
+        background-image: none;
     }
 
+    /* Pannello di connessione */
     #station-params {
         width: 100%;
     }
 
+    .param input {
+        padding: 10px;
+        font-size: 16px;   /* sotto i 16px l'iPhone ingrandisce la pagina quando si tocca il campo */
+    }
+
     .param button {
         width: 100%;
+        height: 44px;
         margin: 10px 0 0 0;
     }
 
-    /* 3. Pulsante Disconnetti compatto (non più largo 100%) */
+    /* Pulsante "Disconnetti" compatto */
     #disconnetti {
         align-items: flex-start;
     }
 
     #disconnetti button {
         width: auto;
-        padding: 0 18px;
+        height: 40px;
         margin-top: 15px;
+        padding: 0 18px;
     }
 
-    /* 4. Card meteo a 1 colonna */
+    /* Card meteo a 1 colonna */
     .weather-card {
         padding: 15px;
     }
@@ -400,6 +496,33 @@ footer{
 
     .data-item {
         padding: 15px;
+        min-width: 0;   /* evita che il contenuto allarghi la colonna oltre lo schermo */
+    }
+
+    /* Dati grandi: due per riga, vanno a capo se manca lo spazio */
+    .main-metrics {
+        flex-wrap: wrap;
+        gap: 15px 10px;
+    }
+
+    .metric {
+        flex: 1 1 120px;
+        border: 0.5px solid var(--border-soft);
+    }
+
+    /* Temperatura e umidita': occupano tutta la riga (contengono anche min e max) */
+    .metric-wide {
+        flex-basis: 100%;
+    }
+
+    /* Contenitore di min/max e righe della pioggia: vanno a capo */
+    .sub-metrics {
+        flex-wrap: wrap;
+    }
+
+    /* Pioggia: una riga per ogni dato */
+    .sub-row {
+        width: 100%;
     }
 
     .value {
@@ -410,7 +533,19 @@ footer{
         font-size: 1rem;
     }
 
-    /* 5. Footer */
+    /* Minima e massima: una accanto all'altra (due box + spazio di 10px tra loro) */
+    .max-box,
+    .min-box {
+        width: calc(50% - 6px);
+        font-size: 12px;
+    }
+
+    /* Deve restare dopo la regola precedente, altrimenti non vince */
+    .max-box-wide {
+        width: 100%;
+    }
+
+    /* Footer */
     footer {
         flex-direction: column;
         height: auto;
