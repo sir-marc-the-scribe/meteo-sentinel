@@ -468,7 +468,7 @@ async function richiediDatiStoricoOggi(appKey, apiKey, mac) {
     });
 
     const json = await chiamaApi(url);
-    document.getElementById('time-update').innerText = adesso.getHours() + ":" + adesso.getMinutes();
+    document.getElementById('time-update').innerText = dueCifre(adesso.getHours()) + ":" + dueCifre(adesso.getMinutes());
     return json.data;
 }
 
